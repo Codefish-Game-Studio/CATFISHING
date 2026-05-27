@@ -45,8 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53a0cd68c7d4ac342a0d800a5ac53108, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  transitionAnimator: {fileID: 795124639507889341}
-  transitionDelay: 1
+  transition: {fileID: 6149039721950113144}
 --- !u!1 &2367092369746254096
 GameObject:
   m_ObjectHideFlags: 0
