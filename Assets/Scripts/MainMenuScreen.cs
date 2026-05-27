@@ -6,7 +6,7 @@ public class MainMenuScreen : MonoBehaviour
 {
     public void Play()
     {
-        SceneLoader.Instance.CallScene(Scenes.Intro);
+        SceneLoader.Instance.LoadScene(Scenes.Intro);
     }
 
     public void Credits(GameObject creditsPanel)

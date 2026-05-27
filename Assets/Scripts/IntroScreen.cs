@@ -20,6 +20,6 @@ public class IntroScreen : MonoBehaviour
 
     private void EndIntro()
     {
-        SceneLoader.Instance.CallScene(Scenes.Fishing);
+        SceneLoader.Instance.LoadScene(Scenes.Fishing);
     }
 }
