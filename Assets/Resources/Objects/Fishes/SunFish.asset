@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 364044c533e748942b7595ec89cdc596, type: 3}
+  m_Name: SunFish
+  m_EditorClassIdentifier: 
+  Id: 3
+  Name: Peixe-Sol
+  MiniPrefab: {fileID: 976413489869361168, guid: edb4042f7c2d52540bc531f9e3ff9993, type: 3}
+  BattlePrefab: {fileID: 0}
+  Hp: 0
+  Attack: 0

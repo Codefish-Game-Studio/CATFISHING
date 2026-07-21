@@ -1,64 +1,77 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class FishingControls : MonoBehaviour
 {
-    private Rigidbody2D playerRigidbody;
-    public Sprite closedPawSprite, openPawSprite;
-    private Collider2D targetCollider;
-    private float dirX, dirY;
-    private bool hasFoundTarget = false;
+    private SpriteRenderer spriteRenderer;
+
+    [Header("Visuals")]
+    public Sprite closedPawSprite;
+    public Sprite openPawSprite;
+
+    [Header("Controls")]
+    [SerializeField] private Transform center;
+    [SerializeField] private float radius;
+    [SerializeField] private LayerMask targetLayer;
 
     void Start()
     {
-        playerRigidbody = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
     {
         Move();
         Catch();
+        Flip();
     }
 
     void Move()
     {
-        dirX = Input.GetAxis("Mouse X");
-        dirY = Input.GetAxis("Mouse Y");
-        playerRigidbody.velocity = new Vector2(dirX, dirY) * 500f * Time.deltaTime;
+        Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        mousePos.z = 0;
 
-        transform.position = new Vector2(Mathf.Clamp(transform.position.x, -7.24f, 4.02f), Mathf.Clamp(transform.position.y, -1.03f, 1.07f));
+        transform.position = new Vector3(Mathf.Clamp(mousePos.x, -6.5f, 3.5f), Mathf.Clamp(mousePos.y, -1f, 1f), 0);
     }
 
     void Catch()
     {
         if (Input.GetButtonDown("Fire1"))
         {
-            GetComponent<SpriteRenderer>().sprite = closedPawSprite;
+            spriteRenderer.sprite = closedPawSprite;
 
-            if (hasFoundTarget && targetCollider != null)
+            Collider2D[] hitColliders = Physics2D.OverlapCircleAll(center.position, radius, targetLayer);
+
+            foreach (var collider in hitColliders)
             {
-                Destroy(targetCollider.gameObject);
+                if (collider.TryGetComponent<Fish>(out var fish))
+                {
+                    fish.GetCaught();
+                }
             }
         }
         else if (Input.GetButtonUp("Fire1"))
         {
-            GetComponent<SpriteRenderer>().sprite = openPawSprite;
+            spriteRenderer.sprite = openPawSprite;
         }
     }
 
-    void OnTriggerEnter2D(Collider2D col)
+    void Flip()
     {
-        if (col.gameObject.CompareTag("Target"))
-        {
-            targetCollider = col;
-            hasFoundTarget = true;
-        }
+        spriteRenderer.flipX = transform.position.x < 0;
+
+        Vector3 angles = transform.localEulerAngles;
+        angles.z = transform.position.x < 0 ? 10f : -10f;
+        transform.localEulerAngles = angles;
     }
 
-    void OnTriggerExit2D(Collider2D col)
+    public void OnDrawGizmos()
     {
-        if (col.gameObject.CompareTag("Target"))
-            hasFoundTarget = false;
+        if (center == null) return;
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(center.position, radius);
     }
 }
