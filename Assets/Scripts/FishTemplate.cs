@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Fish", menuName = "CodeCrusaders/Catfishing/Fish")]
+[CreateAssetMenu(fileName = "New Fish", menuName = "Code Crusaders/Catfishing/Fish")]
 public class FishTemplate : ScriptableObject
 {
     public int Id;
