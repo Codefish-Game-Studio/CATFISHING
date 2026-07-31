@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] private List<FishTemplate> avaliableFishes;
+    [SerializeField] private List<FishData> avaliableFishes;
     [SerializeField] private Transform fishSpawnPoint;
 
     void Awake()
@@ -26,11 +26,11 @@ public class GameManager : MonoBehaviour
     {
         foreach (var _fish in avaliableFishes)
         {
-            Instantiate(_fish.MiniPrefab, fishSpawnPoint);
+            Instantiate(_fish.MiniPrefab, fishSpawnPoint.position, Quaternion.identity);
         }
     }
 
-    public void SetOponent(FishTemplate fishCaught)
+    public void SetOponent(FishData fishCaught)
     {
         Debug.Log($"{fishCaught.Name} caught");
     }
