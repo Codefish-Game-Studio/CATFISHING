@@ -5,21 +5,22 @@ using UnityEngine.Events;
 
 public class GameEventListener : MonoBehaviour
 {
-    public GameEvent gameEvent;
-    public UnityEvent onEventTriggered;
+    public GameEvent GameEvent;
+
+    [SerializeField] private UnityEvent _onEventTriggered;
 
     void OnEnable()
     {
-        gameEvent.AddListener(this);
+        GameEvent.AddListener(this);
     }
 
     void OnDisable()
     {
-        gameEvent.RemoveListener(this);
+        GameEvent.RemoveListener(this);
     }
 
     public void OnEventTriggered()
     {
-        onEventTriggered.Invoke();
+        _onEventTriggered.Invoke();
     }
 }

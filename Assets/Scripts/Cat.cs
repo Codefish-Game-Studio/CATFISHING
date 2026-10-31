@@ -4,19 +4,19 @@ using UnityEngine;
 
 public class Cat : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer _spriteRenderer;
 
-    [SerializeField] Transform paw;
+    [SerializeField] private Transform _paw;
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
     {
-        transform.position = new Vector2(Mathf.Clamp(paw.position.x, -4f, 1f), Mathf.Clamp(paw.position.y, 2.8f, 2.8f));
+        transform.position = new Vector2(Mathf.Clamp(_paw.position.x, -4f, 1f), Mathf.Clamp(_paw.position.y, 2.8f, 2.8f));
 
-        spriteRenderer.flipX = transform.position.x < 0;
+        _spriteRenderer.flipX = transform.position.x < 0;
     }
 }

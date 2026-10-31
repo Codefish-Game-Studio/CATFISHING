@@ -5,24 +5,24 @@ using UnityEngine;
 
 public class FishingControls : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer _spriteRenderer;
 
     [Header("Visuals")]
-    public Sprite closedPawSprite;
-    public Sprite openPawSprite;
+    public Sprite ClosedPawSprite;
+    public Sprite OpenPawSprite;
 
     [Header("Controls")]
-    [SerializeField] private Transform center;
-    [SerializeField] private float radius;
-    [SerializeField] private LayerMask targetLayer;
+    [SerializeField] private Transform _center;
+    [SerializeField] private float _radius;
+    [SerializeField] private LayerMask _targetLayer;
 
     [Header("Boundaries")]
-    [SerializeField] private Vector2 xBoundaries;
-    [SerializeField] private Vector2 yBoundaries;
+    [SerializeField] private Vector2 _xBoundaries;
+    [SerializeField] private Vector2 _yBoundaries;
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()
@@ -37,16 +37,16 @@ public class FishingControls : MonoBehaviour
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         mousePos.z = 0;
 
-        transform.position = new Vector3(Mathf.Clamp(mousePos.x, xBoundaries.x, xBoundaries.y), Mathf.Clamp(mousePos.y, yBoundaries.x, yBoundaries.y), 0);
+        transform.position = new Vector3(Mathf.Clamp(mousePos.x, _xBoundaries.x, _xBoundaries.y), Mathf.Clamp(mousePos.y, _yBoundaries.x, _yBoundaries.y), 0);
     }
 
     void Catch()
     {
         if (Input.GetButtonDown("Fire1"))
         {
-            spriteRenderer.sprite = closedPawSprite;
+            _spriteRenderer.sprite = ClosedPawSprite;
 
-            Collider2D[] hitColliders = Physics2D.OverlapCircleAll(center.position, radius, targetLayer);
+            Collider2D[] hitColliders = Physics2D.OverlapCircleAll(_center.position, _radius, _targetLayer);
 
             for (int i = 0; i < hitColliders.Length; i++)
             {
@@ -66,13 +66,13 @@ public class FishingControls : MonoBehaviour
         }
         else if (Input.GetButtonUp("Fire1"))
         {
-            spriteRenderer.sprite = openPawSprite;
+            _spriteRenderer.sprite = OpenPawSprite;
         }
     }
 
     void Flip()
     {
-        spriteRenderer.flipX = transform.position.x < 0;
+        _spriteRenderer.flipX = transform.position.x < 0;
 
         Vector3 angles = transform.localEulerAngles;
         angles.z = transform.position.x < 0 ? 10f : -10f;
@@ -81,9 +81,9 @@ public class FishingControls : MonoBehaviour
 
     public void OnDrawGizmos()
     {
-        if (center == null) return;
+        if (_center == null) return;
 
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(center.position, radius);
+        Gizmos.DrawWireSphere(_center.position, _radius);
     }
 }

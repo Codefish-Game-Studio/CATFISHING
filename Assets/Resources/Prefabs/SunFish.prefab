@@ -183,11 +183,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4285aac9a56b7954db82cd18acf44b35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: c4c15f94a611a7449b47ca6b9c9183b3, type: 2}
-  behaviorType: 1
-  normalSpeed: 3
-  xBoundaries: {x: -6.5, y: 3.5}
-  yBoundaries: {x: -2.5, y: 0.25}
-  fleeSpeedMultiplier: 2
-  fleeDuration: 2
-  eludeInterval: {x: 3, y: 7}
+  Data: {fileID: 11400000, guid: c4c15f94a611a7449b47ca6b9c9183b3, type: 2}
+  _behaviorType: 1
+  _normalSpeed: 3
+  _xBoundaries: {x: -6.5, y: 3.5}
+  _yBoundaries: {x: -2.5, y: 0.25}
+  _fleeSpeedMultiplier: 2
+  _fleeDuration: 2
+  _eludeInterval: {x: 3, y: 7}

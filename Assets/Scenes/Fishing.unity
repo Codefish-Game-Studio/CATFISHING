@@ -220,7 +220,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c21d1a8073866b9448a09cbe9fbaab41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  paw: {fileID: 1199925396}
+  _paw: {fileID: 1199925396}
 --- !u!1 &328476871
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,11 +250,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12521199f4879db468d15b39fbecf8f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  avaliableFishes:
+  _availableFishes:
   - {fileID: 11400000, guid: e3b7226a30b87b845847fe9b6213f850, type: 2}
   - {fileID: 11400000, guid: 4d5da50e6640c304d9c7c87a7a263022, type: 2}
   - {fileID: 11400000, guid: c4c15f94a611a7449b47ca6b9c9183b3, type: 2}
-  fishSpawnPoint: {fileID: 338325847}
+  _fishSpawnPoint: {fileID: 338325847}
 --- !u!4 &328476873
 Transform:
   m_ObjectHideFlags: 0
@@ -887,15 +887,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b546a9c601a4a84fbf48e7f2c7db970, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  closedPawSprite: {fileID: 21300000, guid: bf3df7dc1485be74c9fe200be99b0a3d, type: 3}
-  openPawSprite: {fileID: 21300000, guid: 0dca02227763ee444bb5b4b9aa4344c8, type: 3}
-  center: {fileID: 1826423065}
-  radius: 0.85
-  targetLayer:
+  ClosedPawSprite: {fileID: 21300000, guid: bf3df7dc1485be74c9fe200be99b0a3d, type: 3}
+  OpenPawSprite: {fileID: 21300000, guid: 0dca02227763ee444bb5b4b9aa4344c8, type: 3}
+  _center: {fileID: 1826423065}
+  _radius: 0.85
+  _targetLayer:
     serializedVersion: 2
     m_Bits: 64
-  xBoundaries: {x: -6.5, y: 3.5}
-  yBoundaries: {x: -1, y: 1}
+  _xBoundaries: {x: -6.5, y: 3.5}
+  _yBoundaries: {x: -1, y: 1}
 --- !u!1 &1471921129
 GameObject:
   m_ObjectHideFlags: 0

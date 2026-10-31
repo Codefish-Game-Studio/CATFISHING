@@ -17,8 +17,8 @@ public class SceneLoader : MonoBehaviour
 {
     public static SceneLoader Instance { get; private set; }
 
-    [SerializeField] GameObject transition;
-    Animator animator;
+    [SerializeField] private GameObject _transition;
+    private Animator _animator;
 
     void Awake()
     {
@@ -33,7 +33,7 @@ public class SceneLoader : MonoBehaviour
 
     void Start()
     {
-        animator = transition.GetComponent<Animator>();
+        _animator = _transition.GetComponent<Animator>();
     }
 
     public void LoadScene(Scenes scene, float delay = 1f)
@@ -43,7 +43,7 @@ public class SceneLoader : MonoBehaviour
 
     IEnumerator PlayTransition(Scenes scene, float delay)
     {
-        animator.SetTrigger("Start");
+        _animator.SetTrigger("Start");
 
         yield return new WaitForSeconds(delay);
 

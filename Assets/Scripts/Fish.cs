@@ -5,11 +5,11 @@ using UnityEngine;
 
 public class Fish : MonoBehaviour
 {
-    public FishData data;
+    public FishData Data;
 
     public void GetCaught()
     {
         // Debug.Log($"{gameObject.name} was caught");
-        GameManager.Instance.SetOponent(data);
+        GameManager.Instance.SetOponent(Data);
     }
 }

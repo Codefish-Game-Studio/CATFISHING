@@ -5,7 +5,7 @@ using UnityEngine;
 public class FishBehaviour : MonoBehaviour
 {
     [Header("Fish Data")]
-    public FishData data;
+    public FishData Data;
 
     public enum FishBehaviorType
     {
@@ -15,40 +15,40 @@ public class FishBehaviour : MonoBehaviour
     }
 
     [Header("Behavior Settings")]
-    [SerializeField] private FishBehaviorType behaviorType = FishBehaviorType.Standard;
+    [SerializeField] private FishBehaviorType _behaviorType = FishBehaviorType.Standard;
 
     [Header("Movement Settings")]
-    [SerializeField] private float normalSpeed = 2f;
-    [SerializeField] private Vector2 xBoundaries;
-    [SerializeField] private Vector2 yBoundaries;
+    [SerializeField] private float _normalSpeed = 2f;
+    [SerializeField] private Vector2 _xBoundaries;
+    [SerializeField] private Vector2 _yBoundaries;
 
     [Header("Fleeing Settings")]
-    [SerializeField] private float fleeSpeedMultiplier = 2f;
-    [SerializeField] private float fleeDuration = 2f;
+    [SerializeField] private float _fleeSpeedMultiplier = 2f;
+    [SerializeField] private float _fleeDuration = 2f;
 
     [Header("Eluding Settings")]
-    [SerializeField] private Vector2 eludeInterval = new Vector2(3f, 7f);
+    [SerializeField] private Vector2 _eludeInterval = new Vector2(3f, 7f);
 
-    private SpriteRenderer spriteRenderer;
-    private Collider2D fishCollider;
-    private Rigidbody2D fishRigidbody;
-    private float currentSpeed;
-    private Vector2 currentDirection;
-    private bool isSpawning;
-    private bool isInvulnerable;
-    private Coroutine fadeRoutine;
-    private Coroutine fleeRoutine;
-    private Coroutine elusiveRoutine;
+    private SpriteRenderer _spriteRenderer;
+    private Collider2D _fishCollider;
+    private Rigidbody2D _fishRigidbody;
+    private float _currentSpeed;
+    private Vector2 _currentDirection;
+    private bool _isSpawning;
+    private bool _isInvulnerable;
+    private Coroutine _fadeRoutine;
+    private Coroutine _fleeRoutine;
+    private Coroutine _elusiveRoutine;
 
     void Awake()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        fishCollider = GetComponent<Collider2D>();
-        fishRigidbody = GetComponent<Rigidbody2D>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
+        _fishCollider = GetComponent<Collider2D>();
+        _fishRigidbody = GetComponent<Rigidbody2D>();
 
-        fishRigidbody.bodyType = RigidbodyType2D.Kinematic;
+        _fishRigidbody.bodyType = RigidbodyType2D.Kinematic;
 
-        currentSpeed = normalSpeed;
+        _currentSpeed = _normalSpeed;
     }
 
     void Start()
@@ -58,7 +58,7 @@ public class FishBehaviour : MonoBehaviour
 
     void Update()
     {
-        if (isSpawning)
+        if (_isSpawning)
         {
             transform.Translate(Vector2.up * 1 * Time.deltaTime);
         }
@@ -70,13 +70,13 @@ public class FishBehaviour : MonoBehaviour
 
     private IEnumerator Spawning()
     {
-        isSpawning = true;
+        _isSpawning = true;
 
         SetInvulnerability(true);
         SetAlpha(0f);
 
         float startY = transform.position.y;
-        float targetY = yBoundaries.x;
+        float targetY = _yBoundaries.x;
 
         while (transform.position.y < targetY)
         {
@@ -87,19 +87,19 @@ public class FishBehaviour : MonoBehaviour
         }
 
         SetAlpha(1f);
-        isSpawning = false;
+        _isSpawning = false;
         SetInvulnerability(false);
         SetRandomDirection();
 
-        if (behaviorType == FishBehaviorType.Elusive)
+        if (_behaviorType == FishBehaviorType.Elusive)
         {
-            elusiveRoutine = StartCoroutine(Eluding());
+            _elusiveRoutine = StartCoroutine(Eluding());
         }
     }
 
     private void Move()
     {
-        transform.Translate(currentDirection * currentSpeed * Time.deltaTime);
+        transform.Translate(_currentDirection * _currentSpeed * Time.deltaTime);
         CheckBoundaries();
     }
 
@@ -108,17 +108,17 @@ public class FishBehaviour : MonoBehaviour
         Vector3 pos = transform.position;
         bool hitBoundary = false;
 
-        if (pos.x <= xBoundaries.x || pos.x >= xBoundaries.y)
+        if (pos.x <= _xBoundaries.x || pos.x >= _xBoundaries.y)
         {
-            currentDirection.x = -currentDirection.x;
-            pos.x = Mathf.Clamp(pos.x, xBoundaries.x, xBoundaries.y);
+            _currentDirection.x = -_currentDirection.x;
+            pos.x = Mathf.Clamp(pos.x, _xBoundaries.x, _xBoundaries.y);
             hitBoundary = true;
         }
 
-        if (pos.y <= yBoundaries.x || pos.y >= yBoundaries.y)
+        if (pos.y <= _yBoundaries.x || pos.y >= _yBoundaries.y)
         {
-            currentDirection.y = -currentDirection.y;
-            pos.y = Mathf.Clamp(pos.y, yBoundaries.x, yBoundaries.y);
+            _currentDirection.y = -_currentDirection.y;
+            pos.y = Mathf.Clamp(pos.y, _yBoundaries.x, _yBoundaries.y);
             hitBoundary = true;
         }
 
@@ -134,74 +134,74 @@ public class FishBehaviour : MonoBehaviour
         float randomX = Random.Range(0.2f, 1f) * (Random.value > 0.5f ? 1f : -1f);
         float randomY = Random.Range(-1f, 1f);
 
-        currentDirection = new Vector2(randomX, randomY).normalized;
+        _currentDirection = new Vector2(randomX, randomY).normalized;
 
         Flip();
     }
 
     private void Flip()
     {
-        if (currentDirection.x > 0)
+        if (_currentDirection.x > 0)
         {
-            spriteRenderer.flipX = true;
+            _spriteRenderer.flipX = true;
         }
-        else if (currentDirection.x < 0)
+        else if (_currentDirection.x < 0)
         {
-            spriteRenderer.flipX = false;
+            _spriteRenderer.flipX = false;
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player") && !isSpawning)
+        if (collision.CompareTag("Player") && !_isSpawning)
         {
-            if (fleeRoutine != null) StopCoroutine(fleeRoutine);
-            fleeRoutine = StartCoroutine(Fleeing());
+            if (_fleeRoutine != null) StopCoroutine(_fleeRoutine);
+            _fleeRoutine = StartCoroutine(Fleeing());
         }
     }
 
     private IEnumerator Fleeing()
     {
-        float multiplier = behaviorType == FishBehaviorType.Evasive ? fleeSpeedMultiplier * 1.5f : fleeSpeedMultiplier;
-        float duration = behaviorType == FishBehaviorType.Evasive ? fleeDuration * 1.5f : fleeDuration;
+        float multiplier = _behaviorType == FishBehaviorType.Evasive ? _fleeSpeedMultiplier * 1.5f : _fleeSpeedMultiplier;
+        float duration = _behaviorType == FishBehaviorType.Evasive ? _fleeDuration * 1.5f : _fleeDuration;
 
-        currentSpeed = normalSpeed * multiplier;
-        currentDirection.x = -currentDirection.x;
+        _currentSpeed = _normalSpeed * multiplier;
+        _currentDirection.x = -_currentDirection.x;
 
         Flip();
 
         yield return new WaitForSeconds(duration);
 
-        currentSpeed = normalSpeed;
+        _currentSpeed = _normalSpeed;
     }
 
     public void SetInvulnerability(bool state)
     {
-        isInvulnerable = state;
-        fishCollider.enabled = !state;
+        _isInvulnerable = state;
+        _fishCollider.enabled = !state;
 
-        if (!isSpawning)
+        if (!_isSpawning)
         {
-            if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+            if (_fadeRoutine != null) StopCoroutine(_fadeRoutine);
 
             float targetAlpha = state ? 0.25f : 1f;
-            fadeRoutine = StartCoroutine(Fading(targetAlpha, 1f));
+            _fadeRoutine = StartCoroutine(Fading(targetAlpha, 1f));
         }
     }
 
     private void SetAlpha(float alpha)
     {
-        if (spriteRenderer != null)
+        if (_spriteRenderer != null)
         {
-            Color c = spriteRenderer.color;
+            Color c = _spriteRenderer.color;
             c.a = alpha;
-            spriteRenderer.color = c;
+            _spriteRenderer.color = c;
         }
     }
 
     private IEnumerator Fading(float targetAlpha, float duration)
     {
-        float startAlpha = spriteRenderer.color.a;
+        float startAlpha = _spriteRenderer.color.a;
         float elapsedTime = 0f;
 
         while (elapsedTime < duration)
@@ -218,14 +218,14 @@ public class FishBehaviour : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(Random.Range(eludeInterval.x, eludeInterval.y));
+            yield return new WaitForSeconds(Random.Range(_eludeInterval.x, _eludeInterval.y));
 
-            SetInvulnerability(!isInvulnerable);
+            SetInvulnerability(!_isInvulnerable);
         }
     }
 
     public void GetCaught()
     {
-        GameManager.Instance.SetOponent(data);
+        GameManager.Instance.SetOponent(Data);
     }
 }
