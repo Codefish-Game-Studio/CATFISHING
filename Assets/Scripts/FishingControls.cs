@@ -50,19 +50,17 @@ public class FishingControls : MonoBehaviour
 
             for (int i = 0; i < hitColliders.Length; i++)
             {
-                if (hitColliders[0].TryGetComponent<Fish>(out var fish))
+                if (hitColliders[i].TryGetComponent<Fish>(out var fish))
                 {
                     fish.GetCaught();
+                    break;
+                }
+                else if (hitColliders[i].TryGetComponent<FishBehaviour>(out var fishBehaviour))
+                {
+                    fishBehaviour.GetCaught();
+                    break;
                 }
             }
-
-            // foreach (var collider in hitColliders)
-            // {
-            //     if (collider.TryGetComponent<Fish>(out var fish))
-            //     {
-            //         fish.GetCaught();
-            //     }
-            // }
         }
         else if (Input.GetButtonUp("Fire1"))
         {

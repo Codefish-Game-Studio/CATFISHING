@@ -10,11 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364044c533e748942b7595ec89cdc596, type: 3}
-  m_Name: SunFish
+  m_Name: Sunfish
   m_EditorClassIdentifier: 
   Id: 3
-  Name: Peixe-Sol
-  MiniPrefab: {fileID: 976413489869361168, guid: edb4042f7c2d52540bc531f9e3ff9993, type: 3}
-  BattlePrefab: {fileID: 0}
-  Hp: 0
-  Attack: 0
+  Name: Sunfish
+  FishingPrefab: {fileID: 976413489869361168, guid: edb4042f7c2d52540bc531f9e3ff9993, type: 3}
+  AnimatorController: {fileID: 22100000, guid: d9a9aad2723bc06409ebae1594f40203, type: 2}
+  BattleSprite: {fileID: 21300000, guid: aee64ae025e1f7249bd129e090d8f4a5, type: 3}
+  Hp: 90
+  Attack: 25
+  Heal: 10
+  SpecialSkill: {fileID: 11400000, guid: f99dc58d51df4e47b45959c5332d7435, type: 2}

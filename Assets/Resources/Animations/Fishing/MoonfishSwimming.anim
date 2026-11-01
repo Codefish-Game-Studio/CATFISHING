@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MiniSunFishSwimming
+  m_Name: MoonfishSwimming
   serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
@@ -21,9 +21,9 @@ AnimationClip:
   - serializedVersion: 2
     curve:
     - time: 0
-      value: {fileID: 21300000, guid: 24b0e18dcba243240a8643d688a723eb, type: 3}
+      value: {fileID: 21300000, guid: bb61b95120429ef418c86b587ee873ed, type: 3}
     - time: 0.083333336
-      value: {fileID: 21300000, guid: 1bc1e73c689be4748ad71991fc137106, type: 3}
+      value: {fileID: 21300000, guid: ebc516c6b6a7584458b7912877328630, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -46,8 +46,8 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     pptrCurveMapping:
-    - {fileID: 21300000, guid: 24b0e18dcba243240a8643d688a723eb, type: 3}
-    - {fileID: 21300000, guid: 1bc1e73c689be4748ad71991fc137106, type: 3}
+    - {fileID: 21300000, guid: bb61b95120429ef418c86b587ee873ed, type: 3}
+    - {fileID: 21300000, guid: ebc516c6b6a7584458b7912877328630, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

@@ -6,7 +6,7 @@ AnimatorOverrideController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: MiniPumpedFish
+  m_Name: PumpedFish
   m_Controller: {fileID: 9100000, guid: e91d9b5825ec22643b1b01943f6e0117, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 579b730e5f4a80d499028a35689c8f9d, type: 2}

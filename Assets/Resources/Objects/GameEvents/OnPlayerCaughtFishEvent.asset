@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13305ca7ceaeba740aa5be995da525aa, type: 3}
-  m_Name: OnPlayerCaughtFish
+  m_Name: OnPlayerCaughtFishEvent
   m_EditorClassIdentifier: 
