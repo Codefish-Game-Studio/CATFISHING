@@ -7,6 +7,11 @@ public class IntroScreen : MonoBehaviour
 {
     private bool _introSkipped = false;
 
+    void Start()
+    {
+        CursorHandler.Show(false);
+    }
+
     void Update()
     {
         if (_introSkipped) return;

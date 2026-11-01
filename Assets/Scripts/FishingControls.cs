@@ -23,10 +23,22 @@ public class FishingControls : MonoBehaviour
     void Start()
     {
         _spriteRenderer = GetComponent<SpriteRenderer>();
+        CursorHandler.Show(false);
     }
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (PauseScreen.Instance != null)
+            {
+                PauseScreen.Instance.Toggle();
+                return;
+            }
+        }
+
+        if (Time.timeScale == 0f) return;
+
         Move();
         Catch();
         Flip();

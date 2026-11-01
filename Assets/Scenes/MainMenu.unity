@@ -375,6 +375,7 @@ GameObject:
   - component: {fileID: 749548046}
   - component: {fileID: 749548045}
   - component: {fileID: 749548048}
+  - component: {fileID: 749548049}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -513,13 +514,13 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
-          m_MethodName: OnMouseOver
-          m_Mode: 2
+        - m_Target: {fileID: 749548049}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
+          m_MethodName: OnMouseEnter
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 749548043}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -529,18 +530,30 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
+        - m_Target: {fileID: 749548049}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
           m_MethodName: OnMouseExit
-          m_Mode: 2
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 749548043}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &749548049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749548043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9fe04837093623408a6d19e8743571a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &851076053
 GameObject:
   m_ObjectHideFlags: 0
@@ -786,6 +799,7 @@ GameObject:
   - component: {fileID: 1196871329}
   - component: {fileID: 1196871328}
   - component: {fileID: 1196871327}
+  - component: {fileID: 1196871331}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -830,13 +844,13 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
-          m_MethodName: OnMouseOver
-          m_Mode: 2
+        - m_Target: {fileID: 1196871331}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
+          m_MethodName: OnMouseEnter
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1196871325}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -846,13 +860,13 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
+        - m_Target: {fileID: 1196871331}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
           m_MethodName: OnMouseExit
-          m_Mode: 2
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1196871325}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -952,6 +966,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1196871325}
   m_CullTransparentMesh: 1
+--- !u!114 &1196871331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196871325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9fe04837093623408a6d19e8743571a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1307836654
 GameObject:
   m_ObjectHideFlags: 0
@@ -1330,6 +1356,7 @@ GameObject:
   - component: {fileID: 1682949737}
   - component: {fileID: 1682949736}
   - component: {fileID: 1682949739}
+  - component: {fileID: 1682949740}
   m_Layer: 5
   m_Name: CreditsButton
   m_TagString: Untagged
@@ -1468,13 +1495,13 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
-          m_MethodName: OnMouseOver
-          m_Mode: 2
+        - m_Target: {fileID: 1682949740}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
+          m_MethodName: OnMouseEnter
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1682949734}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -1484,18 +1511,30 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
+        - m_Target: {fileID: 1682949740}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
           m_MethodName: OnMouseExit
-          m_Mode: 2
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1682949734}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1682949740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682949734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9fe04837093623408a6d19e8743571a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1894703957
 GameObject:
   m_ObjectHideFlags: 0
@@ -1509,6 +1548,7 @@ GameObject:
   - component: {fileID: 1894703960}
   - component: {fileID: 1894703959}
   - component: {fileID: 1894703962}
+  - component: {fileID: 1894703963}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -1647,13 +1687,13 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
-          m_MethodName: OnMouseOver
-          m_Mode: 2
+        - m_Target: {fileID: 1894703963}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
+          m_MethodName: OnMouseEnter
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1894703957}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
@@ -1663,18 +1703,30 @@ MonoBehaviour:
     callback:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1018762277}
-          m_TargetAssemblyTypeName: MainMenuScreen, Assembly-CSharp
+        - m_Target: {fileID: 1894703963}
+          m_TargetAssemblyTypeName: ButtonHandler, Assembly-CSharp
           m_MethodName: OnMouseExit
-          m_Mode: 2
+          m_Mode: 1
           m_Arguments:
-            m_ObjectArgument: {fileID: 1894703957}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &1894703963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1894703957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9fe04837093623408a6d19e8743571a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1970109307
 GameObject:
   m_ObjectHideFlags: 0

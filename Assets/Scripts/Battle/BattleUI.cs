@@ -78,6 +78,11 @@ public class BattleUI : MonoBehaviour
         }
     }
 
+    void Start()
+    {
+        CursorHandler.Show(true);
+    }
+
     private void EnsureEventSystem()
     {
         if (EventSystem.current == null && FindObjectOfType<EventSystem>() == null)
@@ -322,15 +327,5 @@ public class BattleUI : MonoBehaviour
 
         targetVisual.color = originalColor;
         targetVisual.rectTransform.localPosition = originalPos;
-    }
-
-    public void OnMouseOver(GameObject button)
-    {
-        button.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
-    }
-
-    public void OnMouseExit(GameObject button)
-    {
-        button.transform.localScale = new Vector3(1, 1, 1);
     }
 }

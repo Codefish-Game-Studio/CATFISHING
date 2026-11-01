@@ -4,6 +4,11 @@ using UnityEngine;
 
 public class MainMenuScreen : MonoBehaviour
 {
+    void Start()
+    {
+        CursorHandler.Show(true);
+    }
+
     public void Play()
     {
         SceneLoader.Instance.LoadScene(Scenes.Intro);
@@ -17,15 +22,5 @@ public class MainMenuScreen : MonoBehaviour
     public void Quit()
     {
         Application.Quit();
-    }
-
-    public void OnMouseOver(GameObject button)
-    {
-        button.transform.localScale = new Vector3(1.1f, 1.1f, 1.1f);
-    }
-
-    public void OnMouseExit(GameObject button)
-    {
-        button.transform.localScale = new Vector3(1, 1, 1);
     }
 }
