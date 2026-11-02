@@ -19,11 +19,11 @@ public class GameOverScreen : MonoBehaviour
 
         if (SceneLoader.Instance != null)
         {
-            SceneLoader.Instance.LoadScene(Scenes.Fishing);
+            SceneLoader.Instance.LoadScene(Scenes.Aquarium);
         }
         else
         {
-            SceneManager.LoadScene(Scenes.Fishing.ToString());
+            SceneManager.LoadScene(Scenes.Aquarium.ToString());
         }
     }
 }

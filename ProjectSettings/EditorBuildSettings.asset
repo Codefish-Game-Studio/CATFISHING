@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Intro.unity
     guid: 8dd2abefa0d9d92468541d8f7f659a0f
   - enabled: 1
-    path: Assets/Scenes/Fishing.unity
+    path: Assets/Scenes/Aquarium.unity
     guid: 599bf2e3bc087bd41b8e0248782b1d49
   - enabled: 1
     path: Assets/Scenes/Battle.unity

@@ -7,7 +7,7 @@ public enum Scenes
 {
     MainMenu,
     Intro,
-    Fishing,
+    Aquarium,
     Battle,
     GameOver,
     Ending
@@ -21,9 +21,20 @@ public class SceneLoader : MonoBehaviour
     private Animator _animator;
     private bool _isTransitioning;
 
+    public bool IsTransitioning => _isTransitioning;
+
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
+
+        Time.timeScale = 1f;
+
         if (_transition != null)
         {
             _animator = _transition.GetComponent<Animator>();
@@ -61,6 +72,8 @@ public class SceneLoader : MonoBehaviour
         }
 
         yield return new WaitForSecondsRealtime(delay);
+
+        Time.timeScale = 1f;
 
         SceneManager.LoadScene(scene.ToString());
     }

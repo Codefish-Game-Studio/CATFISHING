@@ -6,6 +6,7 @@ using UnityEngine;
 public class FishingControls : MonoBehaviour
 {
     private SpriteRenderer _spriteRenderer;
+    private bool _hasCaught;
 
     [Header("Visuals")]
     public Sprite ClosedPawSprite;
@@ -28,6 +29,9 @@ public class FishingControls : MonoBehaviour
 
     void Update()
     {
+        if (_hasCaught) return;
+        if (SceneLoader.Instance != null && SceneLoader.Instance.IsTransitioning) return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (PauseScreen.Instance != null)
@@ -64,11 +68,13 @@ public class FishingControls : MonoBehaviour
             {
                 if (hitColliders[i].TryGetComponent<Fish>(out var fish))
                 {
+                    _hasCaught = true;
                     fish.GetCaught();
                     break;
                 }
                 else if (hitColliders[i].TryGetComponent<FishBehaviour>(out var fishBehaviour))
                 {
+                    _hasCaught = true;
                     fishBehaviour.GetCaught();
                     break;
                 }

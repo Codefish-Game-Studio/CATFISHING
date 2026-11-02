@@ -20,7 +20,8 @@ public static class CursorHandler
     {
         string normalized = sceneName?.Replace(" ", "");
 
-        if (normalized == Scenes.Fishing.ToString() ||
+        if (normalized == Scenes.Aquarium.ToString() ||
+            normalized == "Fishing" ||
             normalized == Scenes.Intro.ToString() ||
             normalized == Scenes.GameOver.ToString() ||
             normalized == Scenes.Ending.ToString())

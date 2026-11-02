@@ -68,7 +68,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (SceneManager.GetActiveScene().name == Scenes.Fishing.ToString())
+        if (SceneManager.GetActiveScene().name == Scenes.Aquarium.ToString() || SceneManager.GetActiveScene().name == "Fishing")
         {
             if (HasSavedGame() && _defeatedFishIds.Count == 0)
             {
@@ -88,7 +88,7 @@ public class GameManager : MonoBehaviour
                 ResetGame();
             }
         }
-        else if (scene.name == Scenes.Fishing.ToString())
+        else if (scene.name == Scenes.Aquarium.ToString() || scene.name == "Fishing")
         {
             _currentOpponent = null;
 
@@ -97,7 +97,7 @@ public class GameManager : MonoBehaviour
                 LoadGame();
             }
 
-            // Re-find spawn point in the newly loaded Fishing scene
+            // Re-find spawn point in the newly loaded Aquarium scene
             GameObject spawnObj = GameObject.Find("FishSpawnPoint");
             if (spawnObj != null)
             {
@@ -153,6 +153,9 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log($"{fishCaught.Name} caught");
 
+        // Freeze time when catching a fish so everything pauses while the scene transitions
+        Time.timeScale = 0f;
+
         if (Dog.IsWoke)
         {
             Debug.Log("Mauro is awake! Caught by dog!");
@@ -162,6 +165,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
+                Time.timeScale = 1f;
                 SceneManager.LoadScene(Scenes.GameOver.ToString());
             }
             return;
@@ -175,6 +179,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            Time.timeScale = 1f;
             SceneManager.LoadScene(Scenes.Battle.ToString());
         }
     }

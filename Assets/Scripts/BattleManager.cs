@@ -23,7 +23,7 @@ public class BattleManager : MonoBehaviour
 
     [Header("Combatants Configuration")]
     [SerializeField] private PlayerData _playerData;
-    [Tooltip("Used when running the Battle scene directly without entering through the Fishing scene.")]
+    [Tooltip("Used when running the Battle scene directly without entering through the Aquarium scene.")]
     [SerializeField] private FishData _fallbackOpponent;
 
     [Header("Game Events (ScriptableObjects)")]
@@ -51,6 +51,7 @@ public class BattleManager : MonoBehaviour
         }
 
         Instance = this;
+        Time.timeScale = 1f;
     }
 
     void Start()
@@ -620,11 +621,11 @@ public class BattleManager : MonoBehaviour
     {
         if (SceneLoader.Instance != null)
         {
-            SceneLoader.Instance.LoadScene(Scenes.Fishing);
+            SceneLoader.Instance.LoadScene(Scenes.Aquarium);
         }
         else
         {
-            SceneManager.LoadScene(Scenes.Fishing.ToString());
+            SceneManager.LoadScene(Scenes.Aquarium.ToString());
         }
     }
 }

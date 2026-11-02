@@ -2,14 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class IntroScreen : MonoBehaviour
 {
+    private const string PrefsKeyIntroPlayed = "Catfishing_IntroPlayed";
     private bool _introSkipped = false;
 
     void Start()
     {
         CursorHandler.Show(false);
+        PlayerPrefs.SetInt(PrefsKeyIntroPlayed, 1);
+        PlayerPrefs.Save();
     }
 
     void Update()
@@ -25,6 +29,16 @@ public class IntroScreen : MonoBehaviour
 
     private void EndIntro()
     {
-        SceneLoader.Instance.LoadScene(Scenes.Fishing);
+        PlayerPrefs.SetInt(PrefsKeyIntroPlayed, 1);
+        PlayerPrefs.Save();
+
+        if (SceneLoader.Instance != null)
+        {
+            SceneLoader.Instance.LoadScene(Scenes.Aquarium);
+        }
+        else
+        {
+            SceneManager.LoadScene(Scenes.Aquarium.ToString());
+        }
     }
 }
