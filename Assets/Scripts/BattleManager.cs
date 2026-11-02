@@ -30,6 +30,14 @@ public class BattleManager : MonoBehaviour
     [SerializeField] private GameEvent _onBattleWonEvent;
     [SerializeField] private GameEvent _onBattleLostEvent;
 
+    // Domain Events (Decoupled Observers)
+    public static event System.Action OnPlayerAttacked;
+    public static event System.Action OnEnemyAttacked;
+    public static event System.Action OnCombatantHealed;
+    public static event System.Action<SkillData> OnSpecialSkillUsed;
+    public static event System.Action OnFishDefeated;
+    public static event System.Action OnCatVictoryCelebration;
+
     private BattleCombatant _player;
     private BattleCombatant _enemy;
     private EnemyBattleAI _enemyAI;
@@ -52,6 +60,11 @@ public class BattleManager : MonoBehaviour
 
         Instance = this;
         Time.timeScale = 1f;
+
+        if (GetComponent<BattleAudioObserver>() == null)
+        {
+            gameObject.AddComponent<BattleAudioObserver>();
+        }
     }
 
     void Start()
@@ -267,6 +280,8 @@ public class BattleManager : MonoBehaviour
             _battleUI.PlayPlayerAnimation("Scratching");
         }
 
+        OnPlayerAttacked?.Invoke();
+
         int rawDamage = _player.CalculateBasicAttackDamage(out bool buffConsumed);
 
         if (buffConsumed && _battleUI != null)
@@ -307,6 +322,8 @@ public class BattleManager : MonoBehaviour
         {
             _battleUI.PlayPlayerAnimation("Licking");
         }
+
+        OnCombatantHealed?.Invoke();
 
         int healed = _player.Heal(_player.BaseHeal);
         yield return new WaitForSeconds(0.4f);
@@ -413,6 +430,8 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator ExecuteEnemyBasicAttackRoutine()
     {
+        OnEnemyAttacked?.Invoke();
+
         int rawDamage = _enemy.CalculateBasicAttackDamage(out bool buffConsumed);
 
         if (buffConsumed && _battleUI != null)
@@ -441,6 +460,8 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator ExecuteEnemyHealRoutine()
     {
+        OnCombatantHealed?.Invoke();
+
         int healed = _enemy.Heal(_enemy.BaseHeal);
         if (_battleUI != null)
         {
@@ -450,6 +471,8 @@ public class BattleManager : MonoBehaviour
 
     private IEnumerator ExecuteSpecialSkillEffectRoutine(BattleCombatant user, BattleCombatant target, SkillData skill)
     {
+        OnSpecialSkillUsed?.Invoke(skill);
+
         switch (skill.EffectType)
         {
             case SpecialEffectType.Burn:
@@ -546,11 +569,18 @@ public class BattleManager : MonoBehaviour
 
         _onBattleWonEvent?.TriggerEvent();
 
+        OnFishDefeated?.Invoke();
+
         if (_battleUI != null)
         {
             _battleUI.SetActionButtonsInteractable(false, false);
             _battleUI.PlayPlayerAnimation("Victory");
+            OnCatVictoryCelebration?.Invoke();
             yield return _battleUI.DisplayLogMessage($"{_enemy.Name} was defeated!", 1.5f);
+        }
+        else
+        {
+            OnCatVictoryCelebration?.Invoke();
         }
 
         // Show learn special prompt if the defeated fish has a special

@@ -19,6 +19,8 @@ public class PauseScreen : MonoBehaviour
 
     public bool IsOpen => gameObject.activeSelf;
 
+    [SerializeField] private GameObject _optionsPanel;
+
     void Awake()
     {
         _instance = this;
@@ -51,6 +53,10 @@ public class PauseScreen : MonoBehaviour
 
     public void Close()
     {
+        if (_optionsPanel != null)
+        {
+            _optionsPanel.SetActive(false);
+        }
         gameObject.SetActive(false);
     }
 
@@ -63,6 +69,26 @@ public class PauseScreen : MonoBehaviour
         else
         {
             Open();
+        }
+    }
+
+    public void OnOptionsButton()
+    {
+        if (_optionsPanel != null)
+        {
+            _optionsPanel.SetActive(true);
+        }
+    }
+
+    public void OnOptionsButton(GameObject optionsPanel)
+    {
+        if (optionsPanel != null)
+        {
+            optionsPanel.SetActive(true);
+        }
+        else if (_optionsPanel != null)
+        {
+            _optionsPanel.SetActive(true);
         }
     }
 

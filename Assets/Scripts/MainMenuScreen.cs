@@ -12,7 +12,7 @@ public class MainMenuScreen : MonoBehaviour
         CursorHandler.Show(true);
     }
 
-    public void Play()
+    public void OnPlayButton()
     {
         bool hasPlayedIntro = PlayerPrefs.GetInt(PrefsKeyIntroPlayed, 0) == 1;
         Scenes targetScene = hasPlayedIntro ? Scenes.Aquarium : Scenes.Intro;
@@ -33,12 +33,17 @@ public class MainMenuScreen : MonoBehaviour
         }
     }
 
-    public void Credits(GameObject creditsPanel)
+    public void OnCreditsButton(GameObject creditsPanel)
     {
         creditsPanel.SetActive(true);
     }
 
-    public void Quit()
+    public void OnOptionsButton(GameObject optionsPanel)
+    {
+        optionsPanel.SetActive(true);
+    }
+
+    public void OnQuitButton()
     {
         if (GameManager.Instance != null && !GameManager.Instance.AreAllFishesDefeated())
         {
