@@ -68,6 +68,11 @@ public class BattleManager : MonoBehaviour
         }
 
         // Resolve PlayerData
+        if (_playerData == null && GameManager.Instance != null && GameManager.Instance.PlayerData != null)
+        {
+            _playerData = GameManager.Instance.PlayerData;
+        }
+
         if (_playerData == null)
         {
             _playerData = Resources.Load<PlayerData>("Objects/Player/PlayerData");
@@ -524,7 +529,14 @@ public class BattleManager : MonoBehaviour
             yield return new WaitForSeconds(2.0f);
         }
 
-        ReturnToFishing();
+        if (SceneLoader.Instance != null)
+        {
+            SceneLoader.Instance.LoadScene(Scenes.GameOver);
+        }
+        else
+        {
+            SceneManager.LoadScene(Scenes.GameOver.ToString());
+        }
     }
 
     private IEnumerator BattleWonRoutine()

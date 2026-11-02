@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private List<FishData> _availableFishes;
     [SerializeField] private Transform _fishSpawnPoint;
+    [SerializeField] private PlayerData _playerData;
 
     private HashSet<int> _defeatedFishIds = new HashSet<int>();
     private FishData _currentOpponent;
@@ -17,6 +18,7 @@ public class GameManager : MonoBehaviour
 
     public FishData CurrentOpponent => _currentOpponent;
     public SkillData PlayerSpecialSkill => _playerSpecialSkill;
+    public PlayerData PlayerData => _playerData;
     public IReadOnlyCollection<int> DefeatedFishIds => _defeatedFishIds;
 
     void Awake()
@@ -29,6 +31,11 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        if (_playerData == null)
+        {
+            _playerData = Resources.Load<PlayerData>("Objects/Player/PlayerData");
+        }
     }
 
     void OnEnable()
@@ -51,16 +58,19 @@ public class GameManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        if (scene.name == Scenes.Fishing.ToString())
+        if (scene.name == Scenes.MainMenu.ToString())
         {
-            // Re-find spawn point in the newly loaded Fishing scene if needed
-            if (_fishSpawnPoint == null)
+            ResetGame();
+        }
+        else if (scene.name == Scenes.Fishing.ToString())
+        {
+            _currentOpponent = null;
+
+            // Re-find spawn point in the newly loaded Fishing scene
+            GameObject spawnObj = GameObject.Find("FishSpawnPoint");
+            if (spawnObj != null)
             {
-                GameObject spawnObj = GameObject.Find("FishSpawnPoint");
-                if (spawnObj != null)
-                {
-                    _fishSpawnPoint = spawnObj.transform;
-                }
+                _fishSpawnPoint = spawnObj.transform;
             }
 
             SpawnUndefeatedFishes();
@@ -146,5 +156,13 @@ public class GameManager : MonoBehaviour
     {
         _playerSpecialSkill = skill;
         Debug.Log($"Player learned special skill: {(skill != null ? skill.SkillName : "None")}");
+    }
+
+    public void ResetGame()
+    {
+        _defeatedFishIds.Clear();
+        _currentOpponent = null;
+        _playerSpecialSkill = null;
+        Debug.Log("GameManager state reset for new game session.");
     }
 }
