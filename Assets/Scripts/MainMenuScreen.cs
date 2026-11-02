@@ -21,6 +21,11 @@ public class MainMenuScreen : MonoBehaviour
 
     public void Quit()
     {
+        if (GameManager.Instance != null && !GameManager.Instance.AreAllFishesDefeated())
+        {
+            GameManager.Instance.SaveGame();
+        }
+
         Application.Quit();
     }
 }

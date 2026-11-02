@@ -69,6 +69,12 @@ public class PauseScreen : MonoBehaviour
     public void OnMenuButton()
     {
         Time.timeScale = 1f;
+
+        if (GameManager.Instance != null && !GameManager.Instance.AreAllFishesDefeated())
+        {
+            GameManager.Instance.SaveGame();
+        }
+
         SceneLoader.Instance.LoadScene(Scenes.MainMenu);
     }
 }

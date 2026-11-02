@@ -7,6 +7,16 @@ public class EndingScreen : MonoBehaviour
 {
     [SerializeField] private float _delay = 3f;
 
+    void Awake()
+    {
+        CursorHandler.Show(false);
+    }
+
+    void OnEnable()
+    {
+        CursorHandler.Show(false);
+    }
+
     void Start()
     {
         CursorHandler.Show(false);

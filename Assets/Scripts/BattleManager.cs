@@ -594,6 +594,8 @@ public class BattleManager : MonoBehaviour
         // Check if all 3 fishes are defeated
         if (GameManager.Instance != null && GameManager.Instance.AreAllFishesDefeated())
         {
+            GameManager.Instance.ClearSavedGame();
+
             if (_battleUI != null)
             {
                 yield return _battleUI.DisplayLogMessage("All aquarium fishes defeated! Transitioning to ending...", 1.8f);
