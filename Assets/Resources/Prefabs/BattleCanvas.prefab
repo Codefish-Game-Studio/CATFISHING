@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8504356628159392927}
   - component: {fileID: 3893449743011876538}
   - component: {fileID: 7605053938914837753}
+  - component: {fileID: 7605053938914837754}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -452,6 +453,7 @@ GameObject:
   - component: {fileID: 7301599326494962525}
   - component: {fileID: 691693139452664806}
   - component: {fileID: 1791155677635363460}
+  - component: {fileID: 1791155677635363461}
   m_Layer: 0
   m_Name: LogText (TMP)
   m_TagString: Untagged
@@ -586,6 +588,7 @@ GameObject:
   - component: {fileID: 1341529475315474443}
   - component: {fileID: 4126460955603863433}
   - component: {fileID: 3222912924691570398}
+  - component: {fileID: 3222912924691570399}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1142,6 +1145,7 @@ GameObject:
   - component: {fileID: 2120832611256652449}
   - component: {fileID: 2499195420759479372}
   - component: {fileID: 437017405547696698}
+  - component: {fileID: 437017405547696699}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2390,6 +2394,7 @@ GameObject:
   - component: {fileID: 170313568397892729}
   - component: {fileID: 3112631791838377231}
   - component: {fileID: 7435646114991327989}
+  - component: {fileID: 7435646114991327990}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3164,6 +3169,7 @@ GameObject:
   - component: {fileID: 4443403042324026771}
   - component: {fileID: 2898317103228511123}
   - component: {fileID: 4901415088915212179}
+  - component: {fileID: 4901415088915212180}
   m_Layer: 0
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3572,3 +3578,86 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7605053938914837754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 420378311200898391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.battle.special
+
+--- !u!114 &3222912924691570399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1761694412703662217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.battle.attack
+
+--- !u!114 &7435646114991327990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7034998792803179397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.battle.heal
+
+--- !u!114 &437017405547696699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3660536173018775711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.prompt.yes
+
+--- !u!114 &4901415088915212180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8264154523137478013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.prompt.no
+
+--- !u!114 &1791155677635363461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1571731345886396922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d25a5755a0cb4244a918f06415ba72d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _tableKey: ui.battle.what_to_do

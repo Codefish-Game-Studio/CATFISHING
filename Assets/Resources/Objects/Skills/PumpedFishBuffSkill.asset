@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: PumpedFishBuffSkill
   m_EditorClassIdentifier: 
   _skillName: Pump Up
-  _description: Flexes muscles powerfully, boosting the damage of the next basic attack by X%.
+  _description: Flexes muscles powerfully, boosting the damage of the next basic
+    attack by X%.
   _type: 2
   _baseValue: 0
   _effectType: 2
   _burnTurns: 3
   _burnDamagePerTurn: 5
-  _attackBuffPercent: 60
+  _attackBuffPercent: 100
   _effectDurationTurns: 1
   _lifestealPercent: 100

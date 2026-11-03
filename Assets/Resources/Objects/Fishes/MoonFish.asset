@@ -17,7 +17,7 @@ MonoBehaviour:
   FishingPrefab: {fileID: 5256843150184468061, guid: bb112133e156dc948a8bd7ad5a2e0705, type: 3}
   AnimatorController: {fileID: 22100000, guid: c8ab07f2e5b9aa44cb2ada4e448b29b0, type: 2}
   BattleSprite: {fileID: 21300000, guid: 903b9ef799bb35141b926bd6094a7925, type: 3}
-  Hp: 120
+  Hp: 140
   Attack: 10
   Heal: 20
   SpecialSkill: {fileID: 11400000, guid: b5b0790467bf423eb83d9408936e3f33, type: 2}

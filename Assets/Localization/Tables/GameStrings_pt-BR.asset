@@ -1,0 +1,269 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GameStrings_pt-BR
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: 7a010000000000000000000000000003, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1001
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: "Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: "Cr\xE9ditos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: "- Programa\xE7\xE3o -\n\xCDcaro \"Adrielic\" Pires\nVictor Cordeiro\n\n-
+      Arte -\nBeatriz \"Darukee\" Nascimento\nBruno Barros\n\n- M\xFAsica e Efeitos
+      -\nJo\xE3o Pedro Borges"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: "Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: "OP\xC7\xD5ES"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: Volume Geral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: "Volume da M\xFAsica"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: Volume dos Efeitos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: FECHAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: "Portugu\xEAs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: Atacar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: Curar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: Especial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: O que fazer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: Sim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: "N\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: Deseja aprender {0} de {1}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: Um {0} foi capturado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: "O que o {0} far\xE1?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: O ataque de {0} foi fortalecido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1029
+    m_Localized: O ataque de {0} foi fortalecido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: O escudo de {0} absorveu o ataque!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: '{0} arranhou {1}! Causou {2} de dano!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: '{0} se lambeu para se curar! Recuperou {1} PV!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: '{0} usou Bolhas! Causou {1} de dano a {2}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: '{0} usou Escamas Refrescantes! Recuperou {1} PV!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1035
+    m_Localized: "{0} usou {1}! {2} est\xE1 queimando por {3} turnos!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: "{0} usou {1}! Pr\xF3ximo ataque b\xE1sico aumentado em {2}%!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: "{0} usou {1}! Ergueu um escudo protetor bloqueando o pr\xF3ximo
+      ataque!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: "{0} usou {1}! {2} adormeceu e perde o pr\xF3ximo turno!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: O escudo de {0} bloqueou o dreno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: '{0} usou {1}! Causou {2} de dano e drenou {3} PV!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: '{0} usou {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: '{0} foi derrotado...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: '{0} foi derrotado!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: '{0} aprendeu {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: "{0} decidiu n\xE3o aprender o especial."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: "Todos os peixes do aqu\xE1rio foram derrotados!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: '{0} sofreu com a queimadura! Perdeu {1} PV!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: "{0} est\xE1 im\xF3vel e n\xE3o pode agir neste turno!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: Gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Peixe Selvagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Peixe-Sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Peixe Bombado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Peixe-Lua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Queimadura Solar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Incendeia o oponente em chamas solares, queimando-o por X turnos
+      e causando X de dano a cada turno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Marombar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: "Flexiona os m\xFAsculos com for\xE7a, aumentando o dano do pr\xF3ximo
+      ataque b\xE1sico em X%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Escudo Lunar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: "Invoca uma barreira de luar suave que anula completamente o pr\xF3ximo
+      ataque recebido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16216870649856
+    m_Localized: "O seu progresso ser\xE1 salvo."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -11,13 +11,29 @@ public class Options : MonoBehaviour
     [Header("Buttons")]
     [SerializeField] private Button _closeButton;
 
+    [Header("Language Selection")]
+    [SerializeField] private Button _languageButton;
+    [SerializeField] private TMPro.TextMeshProUGUI _languageButtonText;
+
+    private float _lastLanguageClickTime;
+
     public Slider MasterSlider => _masterSlider;
     public Slider MusicSlider => _musicSlider;
     public Slider SfxSlider => _sfxSlider;
     public Button CloseButton => _closeButton;
+    public Button LanguageButton => _languageButton;
+    public TMPro.TextMeshProUGUI LanguageButtonText => _languageButtonText;
 
     void Awake()
     {
+        EnsureReferences();
+
+        if (_languageButton != null)
+        {
+            _languageButton.onClick.RemoveListener(OnLanguageButtonClicked);
+            _languageButton.onClick.AddListener(OnLanguageButtonClicked);
+        }
+
         if (_closeButton != null)
         {
             _closeButton.onClick.RemoveListener(Close);
@@ -45,7 +61,57 @@ public class Options : MonoBehaviour
 
     void OnEnable()
     {
+        EnsureReferences();
         SyncSlidersWithAudioManager();
+        UpdateLanguageButtonText();
+        LocalizationManager.OnLanguageChanged += UpdateLanguageButtonText;
+    }
+
+    void OnDisable()
+    {
+        LocalizationManager.OnLanguageChanged -= UpdateLanguageButtonText;
+    }
+
+    private void EnsureReferences()
+    {
+        if (_languageButton == null)
+        {
+            Transform btnTransform = transform.Find("ContentBox/LanguageButton");
+            if (btnTransform != null)
+            {
+                _languageButton = btnTransform.GetComponent<Button>();
+            }
+        }
+
+        if (_languageButtonText == null && _languageButton != null)
+        {
+            _languageButtonText = _languageButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+        }
+    }
+
+    public void OnLanguageButtonClicked()
+    {
+        EnsureReferences();
+
+        // Debounce to prevent multiple invocations in the same frame (e.g. if both persistent and runtime listeners fire)
+        if (Time.unscaledTime - _lastLanguageClickTime < 0.25f)
+        {
+            return;
+        }
+        _lastLanguageClickTime = Time.unscaledTime;
+
+        LocalizationManager.CycleLanguage();
+        UpdateLanguageButtonText();
+    }
+
+    private void UpdateLanguageButtonText()
+    {
+        EnsureReferences();
+        if (_languageButtonText != null)
+        {
+            string langName = LocalizationManager.CurrentLanguage == LocalizationManager.LocalePortuguese ? "Português" : "English";
+            _languageButtonText.text = $"{LocalizationManager.Get("ui.options.language")}: {langName}";
+        }
     }
 
     public void SyncSlidersWithAudioManager()

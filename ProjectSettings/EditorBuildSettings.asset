@@ -23,4 +23,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ending.unity
     guid: af44ae07f1192084f947fe77477b5f95
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 6fb36ceb46e45784aa406baea6e07631, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: 7a010000000000000000000000000007, type: 2}

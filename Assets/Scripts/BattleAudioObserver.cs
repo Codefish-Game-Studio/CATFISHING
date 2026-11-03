@@ -66,19 +66,26 @@ public class BattleAudioObserver : MonoBehaviour
 
             default:
                 string skillName = skill.SkillName ?? string.Empty;
+                string assetName = skill.name ?? string.Empty;
                 if (skillName.IndexOf("Burn", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    skillName.IndexOf("Solar", StringComparison.OrdinalIgnoreCase) >= 0)
+                    skillName.IndexOf("Solar", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    skillName.IndexOf("Queimadura", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    assetName.IndexOf("Burn", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     AudioManager.Instance.PlaySFX(SoundEffect.BurnSFX);
                 }
                 else if (skillName.IndexOf("Pump", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                         skillName.IndexOf("Buff", StringComparison.OrdinalIgnoreCase) >= 0)
+                         skillName.IndexOf("Buff", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         skillName.IndexOf("Bombear", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         assetName.IndexOf("Buff", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     AudioManager.Instance.PlaySFX(SoundEffect.BuffSFX);
                 }
                 else if (skillName.IndexOf("Shield", StringComparison.OrdinalIgnoreCase) >= 0 ||
                          skillName.IndexOf("Lunar", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                         skillName.IndexOf("Freeze", StringComparison.OrdinalIgnoreCase) >= 0)
+                         skillName.IndexOf("Escudo", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         skillName.IndexOf("Freeze", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         assetName.IndexOf("Shield", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     AudioManager.Instance.PlaySFX(SoundEffect.FreezeSFX);
                 }

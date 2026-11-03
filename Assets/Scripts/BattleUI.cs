@@ -248,7 +248,7 @@ public class BattleUI : MonoBehaviour
     {
         if (_specialButtonLabel != null)
         {
-            _specialButtonLabel.text = specialSkill != null ? specialSkill.SkillName : "Special";
+            _specialButtonLabel.text = specialSkill != null ? LocalizationManager.GetSkillName(specialSkill) : LocalizationManager.Get("ui.battle.special");
         }
 
         if (_specialButton != null)
@@ -287,7 +287,7 @@ public class BattleUI : MonoBehaviour
         _promptCallback = callback;
         if (_promptQuestionText != null)
         {
-            _promptQuestionText.text = $"Do you want to learn {specialSkillName} from {fishName}?";
+            _promptQuestionText.text = LocalizationManager.Get("battle.prompt.learn_skill", specialSkillName, fishName);
         }
 
         if (_promptPanel != null)

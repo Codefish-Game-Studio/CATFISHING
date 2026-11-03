@@ -33,20 +33,22 @@ public class SkillData : ScriptableObject
     [Header("Special Effect")]
     [SerializeField] private SpecialEffectType _effectType = SpecialEffectType.None;
 
-    [Header("Burn Effect Settings (Sunfish)")]
+    [Header("Burn Effect Settings")]
     [Tooltip("Number of turns the burn effect lasts on the opponent.")]
     [SerializeField] private int _burnTurns = 3;
     [Tooltip("Damage dealt to the opponent at the start of each turn while burning.")]
     [SerializeField] private int _burnDamagePerTurn = 5;
 
-    [Header("Attack Buff Effect Settings (Pumped Fish)")]
+    [Header("Attack Buff Effect Settings")]
     [Tooltip("Percentage increase applied only to the next basic attack (e.g. 50 = +50% damage).")]
     [SerializeField] private float _attackBuffPercent = 50f;
 
-    [Header("Moonfish Effect Settings")]
-    [Tooltip("For Shield: Blocks next attack. For Stun: Number of turns target skips.")]
+    [Header("Shield Effect Settings")]
+    [Tooltip("Blocks next attack. For Stun: Number of turns target skips.")]
     [SerializeField] private int _effectDurationTurns = 1;
-    [Tooltip("For Lifesteal: Percentage of damage dealt restored to user HP.")]
+
+    [Header("Lifesteal Effect Settings")]
+    [Tooltip("Percentage of damage dealt restored to user HP.")]
     [SerializeField] private float _lifestealPercent = 100f;
 
     public string SkillName => _skillName;

@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: GameStrings_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 7a010000000000000000000000000003, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1001
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1002
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1003
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1004
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1005
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1006
+    m_Localized: "- Programming -\n\xCDcaro \"Adrielic\" Pires\nVictor Cordeiro\n\n-
+      Art -\nBeatriz \"Darukee\" Nascimento\nBruno Barros\n\n- Music & SFX -\nJo\xE3o
+      Pedro Borges"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1007
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1008
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1009
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1010
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1011
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1012
+    m_Localized: OPTIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1013
+    m_Localized: Master Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014
+    m_Localized: Music Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015
+    m_Localized: SFX Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016
+    m_Localized: CLOSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1017
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1018
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1019
+    m_Localized: Attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1020
+    m_Localized: Heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1021
+    m_Localized: Special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1022
+    m_Localized: What to do?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1023
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1025
+    m_Localized: Do you want to learn {0} from {1}?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1026
+    m_Localized: A {0} was caught!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1027
+    m_Localized: What will the {0} do?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1028
+    m_Localized: '{0}''s attack was empowered !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1029
+    m_Localized: '{0}''s attack was empowered!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1030
+    m_Localized: '{0}''s shield absorbed the attack!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1031
+    m_Localized: '{0} scratched {1}! Dealt {2} damage!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1032
+    m_Localized: '{0} groomed itself to heal! Restored {1} HP!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033
+    m_Localized: '{0} used Bubbles! Dealt {1} damage to {2}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034
+    m_Localized: '{0} used Refreshing Scales! Restored {1} HP!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1035
+    m_Localized: '{0} used {1}! {2} is burning for {3} turns!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1036
+    m_Localized: '{0} used {1}! Next basic attack damage increased by {2}%!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1037
+    m_Localized: '{0} used {1}! Raised a protective shield blocking the next attack!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1038
+    m_Localized: '{0} used {1}! {2} fell asleep and skips next turn!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1039
+    m_Localized: '{0}''s shield blocked the drain!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1040
+    m_Localized: '{0} used {1}! Dealt {2} damage and drained {3} HP!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041
+    m_Localized: '{0} used {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1042
+    m_Localized: '{0} was defeated...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1043
+    m_Localized: '{0} was defeated!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1044
+    m_Localized: '{0} learned {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1045
+    m_Localized: '{0} decided not to learn the special.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1046
+    m_Localized: All aquarium fishes defeated!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047
+    m_Localized: '{0} is hurt by the burn! Lost {1} HP!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048
+    m_Localized: '{0} is immobilized and cannot act this turn!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1049
+    m_Localized: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1050
+    m_Localized: Wild Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1051
+    m_Localized: Sunfish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1052
+    m_Localized: Pumped Fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053
+    m_Localized: Moonfish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1054
+    m_Localized: Solar Burn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1055
+    m_Localized: Ignites the opponent in solar flames, burning them for X turns and
+      dealing X damage each turn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1056
+    m_Localized: Pump Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1057
+    m_Localized: Flexes muscles powerfully, boosting the damage of the next basic
+      attack by X%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1058
+    m_Localized: Lunar Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1059
+    m_Localized: Summons a barrier of soothing moonlight that completely negates
+      the next incoming attack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16216870649856
+    m_Localized: Your progress will be saved.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

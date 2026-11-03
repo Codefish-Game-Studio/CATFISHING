@@ -92,7 +92,7 @@ public class BattleManager : MonoBehaviour
             _playerData = Resources.Load<PlayerData>("Objects/Player/PlayerData");
         }
 
-        string playerName = _playerData != null ? _playerData.Name : "Cat";
+        string playerName = _playerData != null ? LocalizationManager.GetPlayerName(_playerData) : LocalizationManager.Get("entity.player.cat");
         int playerHp = _playerData != null ? _playerData.Hp : 150;
         int playerAttack = _playerData != null ? _playerData.Attack : 25;
         int playerHeal = _playerData != null ? _playerData.Heal : 20;
@@ -113,7 +113,7 @@ public class BattleManager : MonoBehaviour
             }
         }
 
-        string enemyName = _currentOpponentData != null ? _currentOpponentData.Name : "Wild Fish";
+        string enemyName = _currentOpponentData != null ? LocalizationManager.GetFishName(_currentOpponentData) : LocalizationManager.Get("entity.fish.wild_fish");
         int enemyHp = (_currentOpponentData != null && _currentOpponentData.Hp > 0) ? _currentOpponentData.Hp : 90;
         int enemyAttack = (_currentOpponentData != null && _currentOpponentData.Attack > 0) ? _currentOpponentData.Attack : 25;
         int enemyHeal = _currentOpponentData != null ? _currentOpponentData.Heal : 10;
@@ -169,7 +169,7 @@ public class BattleManager : MonoBehaviour
         if (_battleUI != null)
         {
             _battleUI.SetActionButtonsInteractable(false, false);
-            yield return _battleUI.DisplayLogMessage($"A wild {_enemy.Name} appeared!", 1.2f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.wild_appeared", _enemy.Name), 1.2f);
         }
         else
         {
@@ -226,7 +226,7 @@ public class BattleManager : MonoBehaviour
             bool hasSpecial = (_player.SpecialSkill != null);
             _battleUI.SetActionButtonsInteractable(true, hasSpecial);
             _battleUI.UpdateSpecialButton(_player.SpecialSkill);
-            yield return _battleUI.DisplayLogMessage($"What will {_player.Name} do?", 0.4f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.what_will_do", _player.Name), 0.4f);
         }
     }
 
@@ -286,7 +286,7 @@ public class BattleManager : MonoBehaviour
 
         if (buffConsumed && _battleUI != null)
         {
-            yield return _battleUI.DisplayLogMessage($"{_player.Name}'s attack was empowered by buff!", 0.8f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.player_buff_empowered", _player.Name), 0.8f);
         }
 
         yield return new WaitForSeconds(0.4f);
@@ -297,7 +297,7 @@ public class BattleManager : MonoBehaviour
         {
             if (_battleUI != null)
             {
-                yield return _battleUI.DisplayLogMessage($"{_enemy.Name}'s shield absorbed the attack!", 1.2f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.shield_absorbed", _enemy.Name), 1.2f);
             }
         }
         else
@@ -305,7 +305,7 @@ public class BattleManager : MonoBehaviour
             if (_battleUI != null)
             {
                 StartCoroutine(_battleUI.PlayHitFeedback(false));
-                yield return _battleUI.DisplayLogMessage($"{_player.Name} scratched {_enemy.Name}! Dealt {damageDealt} damage!", 1.2f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.player_scratched", _player.Name, _enemy.Name, damageDealt), 1.2f);
             }
         }
 
@@ -330,7 +330,7 @@ public class BattleManager : MonoBehaviour
 
         if (_battleUI != null)
         {
-            yield return _battleUI.DisplayLogMessage($"{_player.Name} groomed itself to heal! Restored {healed} HP!", 1.2f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.player_groomed", _player.Name, healed), 1.2f);
             _battleUI.PlayPlayerAnimation("Ready");
         }
     }
@@ -436,7 +436,7 @@ public class BattleManager : MonoBehaviour
 
         if (buffConsumed && _battleUI != null)
         {
-            yield return _battleUI.DisplayLogMessage($"{_enemy.Name}'s attack was empowered by buff!", 0.8f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.enemy_buff_empowered", _enemy.Name), 0.8f);
         }
 
         int damageDealt = _player.TakeDamage(rawDamage, out bool wasShielded);
@@ -445,7 +445,7 @@ public class BattleManager : MonoBehaviour
         {
             if (_battleUI != null)
             {
-                yield return _battleUI.DisplayLogMessage($"{_player.Name}'s shield absorbed the attack!", 1.2f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.shield_absorbed", _player.Name), 1.2f);
             }
         }
         else
@@ -453,7 +453,7 @@ public class BattleManager : MonoBehaviour
             if (_battleUI != null)
             {
                 StartCoroutine(_battleUI.PlayHitFeedback(true));
-                yield return _battleUI.DisplayLogMessage($"{_enemy.Name} attacked! Dealt {damageDealt} damage to {_player.Name}!", 1.2f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.enemy_attacked", _enemy.Name, damageDealt, _player.Name), 1.2f);
             }
         }
     }
@@ -465,13 +465,14 @@ public class BattleManager : MonoBehaviour
         int healed = _enemy.Heal(_enemy.BaseHeal);
         if (_battleUI != null)
         {
-            yield return _battleUI.DisplayLogMessage($"{_enemy.Name} used Heal! Restored {healed} HP!", 1.2f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.enemy_healed", _enemy.Name, healed), 1.2f);
         }
     }
 
     private IEnumerator ExecuteSpecialSkillEffectRoutine(BattleCombatant user, BattleCombatant target, SkillData skill)
     {
         OnSpecialSkillUsed?.Invoke(skill);
+        string skillName = LocalizationManager.GetSkillName(skill);
 
         switch (skill.EffectType)
         {
@@ -479,7 +480,7 @@ public class BattleManager : MonoBehaviour
                 target.ApplyBurn(skill.BurnTurns, skill.BurnDamagePerTurn);
                 if (_battleUI != null)
                 {
-                    yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}! {target.Name} is burning for {skill.BurnTurns} turns!", 1.4f);
+                    yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_burn", user.Name, skillName, target.Name, skill.BurnTurns), 1.4f);
                 }
                 break;
 
@@ -487,7 +488,7 @@ public class BattleManager : MonoBehaviour
                 user.ApplyAttackBuff(skill.AttackBuffPercent);
                 if (_battleUI != null)
                 {
-                    yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}! Next basic attack damage increased by {skill.AttackBuffPercent}%!", 1.4f);
+                    yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_buff", user.Name, skillName, skill.AttackBuffPercent), 1.4f);
                 }
                 break;
 
@@ -495,7 +496,7 @@ public class BattleManager : MonoBehaviour
                 user.ApplyShield();
                 if (_battleUI != null)
                 {
-                    yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}! Raised a protective shield blocking the next attack!", 1.4f);
+                    yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_shield", user.Name, skillName), 1.4f);
                 }
                 break;
 
@@ -503,7 +504,7 @@ public class BattleManager : MonoBehaviour
                 target.ApplyStun(skill.EffectDurationTurns);
                 if (_battleUI != null)
                 {
-                    yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}! {target.Name} fell asleep and skips next turn!", 1.4f);
+                    yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_stun", user.Name, skillName, target.Name), 1.4f);
                 }
                 break;
 
@@ -513,7 +514,7 @@ public class BattleManager : MonoBehaviour
                 {
                     if (_battleUI != null)
                     {
-                        yield return _battleUI.DisplayLogMessage($"{target.Name}'s shield blocked the drain!", 1.2f);
+                        yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.shield_blocked_drain", target.Name), 1.2f);
                     }
                 }
                 else
@@ -523,7 +524,7 @@ public class BattleManager : MonoBehaviour
                     if (_battleUI != null)
                     {
                         StartCoroutine(_battleUI.PlayHitFeedback(target == _player));
-                        yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}! Dealt {damage} damage and drained {drained} HP!", 1.4f);
+                        yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_drain", user.Name, skillName, damage, drained), 1.4f);
                     }
                 }
                 break;
@@ -531,7 +532,7 @@ public class BattleManager : MonoBehaviour
             default:
                 if (_battleUI != null)
                 {
-                    yield return _battleUI.DisplayLogMessage($"{user.Name} used {skill.SkillName}!", 1.0f);
+                    yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.special_generic", user.Name, skillName), 1.0f);
                 }
                 break;
         }
@@ -546,7 +547,7 @@ public class BattleManager : MonoBehaviour
         if (_battleUI != null)
         {
             _battleUI.SetActionButtonsInteractable(false, false);
-            yield return _battleUI.DisplayLogMessage($"{_player.Name} was defeated...", 2.0f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.player_defeated", _player.Name), 2.0f);
         }
         else
         {
@@ -576,7 +577,7 @@ public class BattleManager : MonoBehaviour
             _battleUI.SetActionButtonsInteractable(false, false);
             _battleUI.PlayPlayerAnimation("Victory");
             OnCatVictoryCelebration?.Invoke();
-            yield return _battleUI.DisplayLogMessage($"{_enemy.Name} was defeated!", 1.5f);
+            yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.enemy_defeated", _enemy.Name), 1.5f);
         }
         else
         {
@@ -588,8 +589,9 @@ public class BattleManager : MonoBehaviour
         {
             _state = BattleState.VictoryPrompt;
             _promptAnswered = false;
+            string specialSkillName = LocalizationManager.GetSkillName(_enemy.SpecialSkill);
 
-            _battleUI.ShowPrompt(_enemy.SpecialSkill.SkillName, _enemy.Name, (choice) =>
+            _battleUI.ShowPrompt(specialSkillName, _enemy.Name, (choice) =>
             {
                 _promptChoice = choice;
                 _promptAnswered = true;
@@ -606,11 +608,11 @@ public class BattleManager : MonoBehaviour
                 {
                     GameManager.Instance.LearnSpecialSkill(_enemy.SpecialSkill);
                 }
-                yield return _battleUI.DisplayLogMessage($"{_player.Name} learned {_enemy.SpecialSkill.SkillName}!", 1.5f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.learned_skill", _player.Name, specialSkillName), 1.5f);
             }
             else
             {
-                yield return _battleUI.DisplayLogMessage($"{_player.Name} decided not to learn the special.", 1.2f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.not_learned_skill", _player.Name), 1.2f);
             }
         }
 
@@ -629,7 +631,7 @@ public class BattleManager : MonoBehaviour
 
             if (_battleUI != null)
             {
-                yield return _battleUI.DisplayLogMessage("All aquarium fishes defeated! Transitioning to ending...", 1.8f);
+                yield return _battleUI.DisplayLogMessage(LocalizationManager.Get("battle.log.all_fishes_defeated"), 1.8f);
             }
 
             if (SceneLoader.Instance != null)

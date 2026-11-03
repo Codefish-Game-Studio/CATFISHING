@@ -122,7 +122,7 @@ public class BattleCombatant
             _currentHp = Mathf.Max(0, _currentHp - damage);
             _burnTurnsRemaining--;
             OnHpChanged?.Invoke(_currentHp, _maxHp);
-            burnMessage = $"{_name} is hurt by the burn! Lost {damage} HP!";
+            burnMessage = LocalizationManager.Get("battle.log.burn_damage", _name, damage);
             return true;
         }
 
@@ -135,7 +135,7 @@ public class BattleCombatant
         if (_stunTurnsRemaining > 0)
         {
             _stunTurnsRemaining--;
-            stunMessage = $"{_name} is immobilized and cannot act this turn!";
+            stunMessage = LocalizationManager.Get("battle.log.stunned", _name);
             return true;
         }
 

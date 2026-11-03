@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: SunfishBurnSkill
   m_EditorClassIdentifier: 
   _skillName: Solar Burn
-  _description: Ignites the opponent in solar flames, burning them for X turns and dealing X damage each turn.
+  _description: Ignites the opponent in solar flames, burning them for X turns and
+    dealing X damage each turn.
   _type: 2
   _baseValue: 0
   _effectType: 1
   _burnTurns: 3
-  _burnDamagePerTurn: 6
+  _burnDamagePerTurn: 9
   _attackBuffPercent: 50
   _effectDurationTurns: 1
   _lifestealPercent: 100
